@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .signup-box {
+      background: white;
+      width: 360px;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .error {
+      display: none;
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .show-error {
+      display: block;
+    }
+
+    .login-text {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    .login-text a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .login-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="signup-box">
+    <h2>Sign Up</h2>
+
+    <form id="signupForm">
+      <label for="displayName">Display Name</label>
+      <input type="text" id="displayName" name="displayName" />
+      <div id="displayNameError" class="error"></div>
+
+      <label for="username">Username</label>
+      <input type="email" id="username" name="username" />
+      <div id="usernameError" class="error"></div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" />
+      <div id="passwordError" class="error"></div>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p class="login-text">
+      Already have an account? <a href="login.html">Log in</a>
+    </p>
+  </div>
+
+  <script>
+    const form = document.getElementById("signupForm");
+
+    const displayName = document.getElementById("displayName");
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+
+    const displayNameError = document.getElementById("displayNameError");
+    const usernameError = document.getElementById("usernameError");
+    const passwordError = document.getElementById("passwordError");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let isValid = true;
+
+      displayNameError.textContent = "";
+      usernameError.textContent = "";
+      passwordError.textContent = "";
+
+      displayNameError.classList.remove("show-error");
+      usernameError.classList.remove("show-error");
+      passwordError.classList.remove("show-error");
+
+      const displayNameValue = displayName.value.trim();
+      const usernameValue = username.value.trim();
+      const passwordValue = password.value;
+
+      const displayNamePattern = /^[a-zA-Z0-9\s'-]+$/;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (displayNameValue === "") {
+        displayNameError.textContent = "Display name is required.";
+        displayNameError.classList.add("show-error");
+        isValid = false;
+      } else if (displayNameValue.length < 2) {
+        displayNameError.textContent = "Display name must be at least 2 characters.";
+        displayNameError.classList.add("show-error");
+        isValid = false;
+      } else if (!displayNamePattern.test(displayNameValue)) {
+        displayNameError.textContent = "Display name contains invalid characters.";
+        displayNameError.classList.add("show-error");
+        isValid = false;
+      }
+
+      if (usernameValue === "") {
+        usernameError.textContent = "Username is required.";
+        usernameError.classList.add("show-error");
+        isValid = false;
+      } else if (!emailPattern.test(usernameValue)) {
+        usernameError.textContent = "Username must be a valid email address.";
+        usernameError.classList.add("show-error");
+        isValid = false;
+      }
+
+      if (passwordValue === "") {
+        passwordError.textContent = "Password is required.";
+        passwordError.classList.add("show-error");
+        isValid = false;
+      } else if (passwordValue.length < 8) {
+        passwordError.textContent = "Password must be at least 8 characters.";
+        passwordError.classList.add("show-error");
+        isValid = false;
+      } else if (!/[A-Z]/.test(passwordValue)) {
+        passwordError.textContent = "Password must contain at least one uppercase letter.";
+        passwordError.classList.add("show-error");
+        isValid = false;
+      } else if (!/[a-z]/.test(passwordValue)) {
+        passwordError.textContent = "Password must contain at least one lowercase letter.";
+        passwordError.classList.add("show-error");
+        isValid = false;
+      } else if (!/[0-9]/.test(passwordValue)) {
+        passwordError.textContent = "Password must contain at least one number.";
+        passwordError.classList.add("show-error");
+        isValid = false;
+      } else if (!/[!@#$%^&*]/.test(passwordValue)) {
+        passwordError.textContent = "Password must contain at least one special character.";
+        passwordError.classList.add("show-error");
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert(
+          "Display Name: " + displayNameValue +
+          " | Username: " + usernameValue +
+          " | Password: " + passwordValue
+        );
+      }
+    });
+  </script>
+</body>
+</html>
